@@ -5,12 +5,12 @@ Check items off (`[x]`) as they're done. Each phase should end with a working ap
 ## Phase 0: Learn the basics
 - [ ] JavaScript fundamentals: variables, functions, arrays, objects, loops
 - [ ] Basic HTML & CSS
-- [ ] Git basics: `add`, `commit`, `push`, branches
+- [x] Git basics: `add`, `commit`, `push`, branches
 - [ ] React basics: components, props, state (`useState`)
 
 ## Phase 1: Project setup
-- [ ] Install Node.js, Git, VS Code
-- [ ] Create the GitHub repo and push these docs
+- [x] Install Node.js, Git, VS Code
+- [x] Create the GitHub repo and push these docs
 - [ ] Scaffold the app with Electron Forge + Vite + React
 - [ ] Get a "Hello World" window opening on my laptop
 
