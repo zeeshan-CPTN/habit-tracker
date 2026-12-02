@@ -21,7 +21,9 @@ This file records **what** we're using and **why**, so future-me (or anyone read
 
 **Trade-off we accept:** Electron apps are fairly large (around 100 MB+) and use more memory. That's fine for a habit tracker.
 
-## Decision 2: React + Vite for the user interface
+## Decision 2: Plain JavaScript first, then React + Vite for the user interface
+
+**Update (v0.1.0):** the first version uses plain HTML/CSS/JavaScript with Vite. The project template uses Vite 8, and React will be added once its Vite plugin is confirmed compatible and the React basics are learned.
 
 **Why:** React is the most widely used UI library, so tutorials and answers are everywhere. Vite reloads the app instantly when code changes.
 
@@ -31,9 +33,11 @@ This file records **what** we're using and **why**, so future-me (or anyone read
 
 **Why:** one new thing at a time. TypeScript adds type checking that catches bugs, so we'll switch once the basics feel comfortable.
 
-## Decision 4: electron-store for saving data (v1)
+## Decision 4: A JSON file for saving data (v1)
 
-**Why:** it saves data to a simple file in the user's app-data folder. There's no database or server to set up.
+**What:** the main process saves habits to `habits.json` in the app-data folder (`~/Library/Application Support/Habit Tracker/` on Mac, `%APPDATA%\Habit Tracker\` on Windows) using Node's built-in `fs`.
+
+**Why:** no extra library, no database or server to set up. (electron-store was the original plan; plain `fs` does the same job with one less dependency.)
 
 **Later option:** move to SQLite if history data gets large, or to Supabase/Firebase if accounts and cloud sync are added.
 

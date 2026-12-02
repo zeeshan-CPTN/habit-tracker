@@ -2,7 +2,7 @@
 
 A simple desktop app for building and tracking daily habits, for **macOS** and **Windows**.
 
-> 🚧 **Status:** Early development. Nothing works yet; see the [Roadmap](docs/roadmap.md).
+> 🚧 **Status:** v0.1.0. You can add habits, tick them off, see streaks and the last 7 days, and your data is saved. See the [Roadmap](docs/roadmap.md).
 
 ---
 
@@ -20,17 +20,15 @@ A simple desktop app for building and tracking daily habits, for **macOS** and *
 | Part | Tool | Why |
 |---|---|---|
 | Desktop shell | [Electron](https://www.electronjs.org/) | One JavaScript codebase builds for both Mac and Windows |
-| User interface | [React](https://react.dev/) + [Vite](https://vitejs.dev/) | The most popular UI library, with fast reloads while developing |
+| User interface | Plain HTML/CSS/JavaScript + [Vite](https://vitejs.dev/) (React planned) | Simple to learn first, with fast reloads while developing |
 | Language | JavaScript (TypeScript later) | Beginner-friendly, with a huge amount of help online |
-| Local storage | [electron-store](https://github.com/sindresorhus/electron-store) | Saves data as a simple file on the user's computer |
+| Local storage | A JSON file (Node.js `fs`) | Saves data as a simple file on the user's computer, with no extra libraries |
 | Notifications | Electron `Notification` API | Built in, no extra setup |
 | Packaging | [Electron Forge](https://www.electronforge.io/) | Turns the app into a `.dmg` (Mac) and `.exe` installer (Windows) |
 
 More detail and the reasoning behind each choice: [docs/tech-stack.md](docs/tech-stack.md)
 
 ## 🚀 Getting started (for developers)
-
-> These steps will work once the project has been scaffolded (Roadmap, Phase 1).
 
 ### Prerequisites
 - [Node.js](https://nodejs.org/) (LTS version)
@@ -51,15 +49,18 @@ npm run make
 ```
 The installer appears in the `out/` folder. Note: build the Mac version on a Mac and the Windows version on Windows (or use GitHub Actions to do both automatically, as planned for Phase 6).
 
-## 📁 Project structure (planned)
+## 📁 Project structure
 
 ```
 habit-tracker/
 ├── src/
-│   ├── main/        # Electron "main process": windows, notifications, saving data
-│   ├── preload/     # Safe bridge between main and the UI
-│   └── renderer/    # The React UI (what the user sees)
+│   ├── main.js      # Electron "main process": the window and saving data
+│   ├── preload.js   # Safe bridge between main and the UI
+│   ├── renderer.js  # The UI logic (what the user sees and clicks)
+│   └── index.css    # Styles
+├── index.html       # The page layout
 ├── docs/            # Project documentation
+├── forge.config.mjs # Electron Forge (build/packaging) settings
 ├── README.md
 └── package.json
 ```

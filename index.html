@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'"
+    />
+    <title>Habit Tracker</title>
+  </head>
+  <body>
+    <main class="app">
+      <header class="top">
+        <div>
+          <h1>Habit Tracker</h1>
+          <p id="today-label" class="muted"></p>
+        </div>
+        <div class="progress-box">
+          <span id="progress-text">0 / 0</span>
+          <span class="muted small">done today</span>
+        </div>
+      </header>
+
+      <form id="add-form" class="add-form">
+        <input id="emoji-input" class="emoji-input" maxlength="2" placeholder="💧" aria-label="Emoji" />
+        <input id="name-input" class="name-input" placeholder="New habit, e.g. Drink 8 glasses of water" aria-label="Habit name" required />
+        <button type="submit" class="btn-primary">Add habit</button>
+      </form>
+
+      <section id="habit-list" class="habit-list"></section>
+
+      <p id="empty-state" class="empty muted">
+        No habits yet. Add your first one above 👆
+      </p>
+    </main>
+    <script type="module" src="/src/renderer.js"></script>
+  </body>
+</html>

@@ -11,27 +11,29 @@ Check items off (`[x]`) as they're done. Each phase should end with a working ap
 ## Phase 1: Project setup
 - [x] Install Node.js, Git, VS Code
 - [x] Create the GitHub repo and push these docs
-- [ ] Scaffold the app with Electron Forge + Vite + React
-- [ ] Get a "Hello World" window opening on my laptop
+- [x] Scaffold the app with Electron Forge + Vite
+- [x] Get a "Hello World" window opening on my laptop
 
 ## Phase 2: Core features (MVP)
-- [ ] Add a habit (name, optional colour/emoji)
-- [ ] Show a list of habits
-- [ ] Check off a habit for today
-- [ ] Delete / edit a habit
+- [x] Add a habit (name, optional emoji)
+- [x] Show a list of habits
+- [x] Check off a habit for today
+- [x] Delete a habit
+- [ ] Edit a habit
 
 ## Phase 3: Save data
-- [ ] Save habits and check-ins with electron-store
-- [ ] Data is still there after closing and reopening the app
+- [x] Save habits and check-ins to a JSON file
+- [x] Data is still there after closing and reopening the app
 
 ## Phase 4: Progress tracking
-- [ ] Current streak and best streak per habit
-- [ ] Calendar or history view
+- [x] Current streak and best streak per habit
+- [x] Last-7-days view (click a day to fix it)
+- [ ] Full calendar / history view
 - [ ] Simple stats (e.g. % completed this week)
 
 ## Phase 5: Reminders & polish
 - [ ] Daily reminder notification (user picks the time)
-- [ ] Dark mode
+- [x] Dark mode (follows the system setting)
 - [ ] App icon
 - [ ] Settings page
 
